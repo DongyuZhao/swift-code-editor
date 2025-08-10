@@ -8,9 +8,21 @@ struct CodeEditorShowCaseApp: App {
     // Ensure the app shows in Dock, has menu bar, and supports full screen when launched as a SwiftPM executable
     @NSApplicationDelegateAdaptor(AppDelegate.self) var appDelegate
   #endif
+
+  @State private var text: String = """
+    // This is a sample code editor
+    import Foundation
+
+    func helloWorld() {
+        print("Hello, World!")
+    }
+
+    helloWorld()
+    """
+
   var body: some Scene {
     WindowGroup("") {
-      CodeEditor()
+        CodeEditor()
     }
   }
 }
